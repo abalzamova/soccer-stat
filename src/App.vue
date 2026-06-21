@@ -1,25 +1,27 @@
 <template>
-  <div>
-    <h1>{{ msg }}</h1>
-    <button @click="count++">Счёт: {{ count }}</button>
-  </div>
+  <v-app>
+    <v-app-bar app color="primary" dark>
+      <v-toolbar-title>SoccerStat</v-toolbar-title>
+      <v-spacer></v-spacer>
+      <v-btn to="/">Лиги</v-btn>
+      <v-btn to="/teams" class="ml-2">Команды</v-btn>
+    </v-app-bar>
+
+    <v-main>
+      <v-container fluid>
+        <router-view />
+      </v-container>
+    </v-main>
+  </v-app>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
-const msg = ref('SoccerStat — Лиги')
-const count = ref(0)
 </script>
 
-<style scoped>
-h1 {
-  color: #2c3e50;
-}
-button {
-  background: #42b983;
-  color: white;
-  border: none;
-  padding: 10px;
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 </style>
